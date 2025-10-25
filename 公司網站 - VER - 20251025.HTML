@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>永鈦鑫 企業有限公司 - 客製化產線整合顧問</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Font (Inter & Noto Sans TC) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;7Inika:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+        }
+        .sticky-nav {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+        .hero-gradient {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(0, 0, 0, 0) 100%);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 導覽列當前頁面高亮 */
+        .nav-link.active {
+            color: #4f46e5; /* indigo-600 */
+            font-weight: 600;
+        }
+        /* 隱藏非當前頁面的內容 */
+        .page-content.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <!-- 導覽列 -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 sticky-nav shadow-sm">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 公司 Logo / 名稱 -->
+                <div class="flex-shrink-0">
+                    <!-- **BUG FIX** JS邏輯簡化, 'this' 參數已移除 -->
+                    <a href="#" onclick="showPage('home'); return false;" class="text-2xl font-bold text-gray-900">
+                        <img src="https://placehold.co/100x40/0000FF/FFFFFF?text=YTS+LOGO" alt="永鈦鑫 Logo" class="h-10 w-auto inline-block -mt-1"
+                             onerror="this.src='https://placehold.co/100x40/0000FF/FFFFFF?text=YTS+LOGO'">
+                        <!-- 您的 Logo -->
+                    </a>
+                </div>
+                <!-- 
+                  **整合點 (Nav)**
+                  使用您 `Main Page.csv` 規劃的導覽列
+                -->
+                <nav class="hidden md:flex md:space-x-8" id="main-nav">
+                    <!-- **BUG FIX** JS邏輯簡化, 'this' 參數已移除 -->
+                    <a href="#" onclick="showPage('home'); return false;" class="nav-link font-medium text-gray-600 hover:text-indigo-600 transition duration-150 active">首頁</a>
+                    <!-- 「關於我們」對應到您的 "Main Page.csv" -->
+                    <a href="#" onclick="showPage('about'); return false;" class="nav-link font-medium text-gray-600 hover:text-indigo-600 transition duration-150">關於我們</a>
+                    <!-- 「核心服務」對應到您的 "產品服務.csv" -->
+                    <a href="#" onclick="showPage('services'); return false;" class="nav-link font-medium text-gray-600 hover:text-indigo-600 transition duration-150">產品服務</a>
+                    <!-- 「顧問方法論」對應到 "產品服務.csv" 的 "專屬設備開發流程" -->
+                    <a href="#" onclick="showPage('process'); return false;" class="nav-link font-medium text-gray-600 hover:text-indigo-600 transition duration-150">開發流程</a>
+                    <!-- 「成功案例」對應到您的 "產業解決方案.csv" -->
+                    <a href="#" onclick="showPage('cases'); return false;" class="nav-link font-medium text-gray-600 hover:text-indigo-600 transition duration-150">產業解決方案</a>
+                </nav>
+                <!-- 聯絡按鈕 -->
+                <div class="flex items-center">
+                    <a href="#" onclick="showPage('contact'); return false;" class="hidden md:inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition duration-150">
+                        聯絡我們
+                    </a>
+                    <!-- 手機版選單按鈕 (未來可擴充) -->
+                    <div class="md:hidden ml-4">
+                        <button class="text-gray-700">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主要內容容器 -->
+    <main>
+        
+        <!-- 頁面 1: 首頁 (Home) -->
+        <div id="home" class="page-content">
+            <!-- 英雄區塊 (Hero Section) -->
+            <section class="relative pt-20 h-[60vh] md:h-[70vh] lg:h-[85vh] flex items-center justify-center text-center text-white overflow-hidden">
+                <div class="absolute inset-0 w-full h-full">
+                    <img src="https://placehold.co/1920x1080/334155/E0E7FF?text=Automated+Production+Line+Planning" alt="自動化產線規劃" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 hero-gradient"></div>
+                </div>
+                <div class="relative z-10 p-4 max-w-4xl mx-auto">
+                    <!-- 
+                      **整合點 (Home.Banner)**
+                      保留顧問式 H1，副標題使用 `Main Page.csv` 的標語
+                    -->
+                    <h1 class="text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+                        <span class="block">我們不只打造設備</span>
+                        <span class="block text-indigo-300 mt-2">我們為您規劃成功的產線</span>
+                    </h1>
+                    <p class="mt-6 text-lg md:text-xl max-w-2xl mx-auto text-gray-200">
+                        精密工藝．專業設計．創新技術 (來自 `Main Page.csv`)
+                    </p>
+                    <div class="mt-10 flex justify-center gap-x-6">
+                        <a href="#" onclick="showPage('services'); return false;" class="rounded-lg bg-indigo-600 px-5 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-500 transition duration-200">
+                            了解產品服務
+                        </a>
+                        <a href="#" onclick="showPage('cases'); return false;" class="rounded-lg bg-white/10 px-5 py-3 text-base font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition duration-200">
+                            查看產業解決方案
+                        </a>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 
+              **整合點 (Home.About)**
+              使用 `Main Page.csv` 的 "About (圖+文)" 內容
+            -->
+            <section class="py-24 sm:py-32 bg-white">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div>
+                            <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                深耕南部製造業的技術基地
+                            </h2>
+                            <p class="mt-6 text-lg leading-8 text-gray-600">
+                                <!-- 來自 `Main Page.csv` -->
+                                自2002年起，立足屏東工業區，專注解決現場製造痛點，量身設計專用設備、導入自動化整線，持續協助企業優化產線、提升效率。
+                            </p>
+                            <p class="mt-4 text-lg text-gray-600">
+                                <!-- 來自 `Main Page.csv` -->
+                                服務涵蓋全台中小型工廠至大型集團，是產線升級的長期合作夥伴。
+                            </p>
+                            <a href="#" onclick="showPage('about'); return false;" class="mt-8 inline-block text-indigo-600 font-semibold hover:text-indigo-500">
+                                更多關於永鈦鑫 &rarr;
+                            </a>
+                        </div>
+                        <div class="mt-12 lg:mt-0">
+                             <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/374151/FFFFFF?text=YTS+Factory" 
+                                 alt="永鈦鑫工廠">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁面 2: 產品服務 (Services) - [總覽/Hub] -->
+        <div id="services" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <!-- 
+                      **整合點 (Services.Intro)**
+                      使用 `產品服務.csv` 的開頭介紹文字
+                    -->
+                    <div class="text-center max-w-3xl mx-auto">
+                        <h2 class="text-base font-semibold leading-7 text-indigo-600">產品服務 (主枝)</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                            客製化機台應用實例
+                        </p>
+                        <p class="mt-6 text-lg leading-8 text-gray-600">
+                            少量多樣、換線頻繁、人力不足──是否正是你產線的日常挑戰？
+                            永鈦鑫專為這樣的需求打造解方：我們提供客製化專用機台與智慧整線解決方案，協助企業在低人力配置下，仍能達到高效率自動換線與穩定量產。
+                        </p>
+                    </div>
+
+                    <!-- 服務卡片 (開枝散葉的連結點) -->
+                    <div class="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- 服務 1: 對應到「產業解決方案」 -->
+                        <div class="flex flex-col p-8 bg-gray-50 rounded-xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-lg">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M5 11v2m14-2v2"></path></svg>
+                            </div>
+                            <h3 class="mt-5 text-xl font-semibold text-gray-900">1. 產業解決方案 (整線)</h3>
+                            <p class="mt-3 text-base text-gray-600 flex-grow">針對特定產業痛點，提供從上料、加工、轉運到堆疊的「整線」規劃與建置。</p>
+                            <a href="#" onclick="showPage('cases'); return false;" class="mt-5 inline-block text-indigo-600 font-semibold hover:text-indigo-500">查看產業解決方案 &rarr;</a>
+                        </div>
+                        
+                        <!-- 服務 2: 對應到「功能指引」 -->
+                        <div class="flex flex-col p-8 bg-gray-50 rounded-xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-lg">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0..."></path></svg>
+                            </div>
+                            <h3 class="mt-5 text-xl font-semibold text-gray-900">2. 關鍵功能模組 (單點)</h3>
+                            <p class="mt-3 text-base text-gray-600 flex-grow">精通整合各種關鍵自動化功能，為您「從無到有」打造非標專用機。</p>
+                            <a href="#" onclick="showPage('service-custom'); return false;" class="mt-5 inline-block text-indigo-600 font-semibold hover:text-indigo-500">查看關鍵技術整合 &rarr;</a>
+                        </div>
+                        
+                        <!-- 服務 3: 對應到「SBIR」 -->
+                        <div class="flex flex-col p-8 bg-gray-50 rounded-xl shadow-lg transition-all hover:shadow-xl hover:-translate-y-1">
+                            <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-indigo-100 text-indigo-600 rounded-lg">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.25278C12 6.25278 10.8333 4 8 4..."></path></svg>
+                            </div>
+                            <h3 class="mt-5 text-xl font-semibold text-gray-900">3. 研發實績 (SBIR)</h3>
+                            <p class="mt-3 text-base text-gray-600 flex-grow">持續投入研發，榮獲多項政府SBIR計畫肯定，將創新技術落地為高效率設備。</p>
+                            <a href="#" onclick="showPage('service-sbir'); return false;" class="mt-5 inline-block text-indigo-600 font-semibold hover:text-indigo-500">了解研發計畫詳情 &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 
+          *************************************************
+          **[新] 頁面 2.1: 服務子頁面 - 關鍵功能模組 (非標)**
+          **整合點 (Service.Custom)**
+          **使用 `功能指引.csv` 的8大功能與描述**
+          *************************************************
+        -->
+        <div id="service-custom" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-gray-50 pt-40"> <!-- pt-40 補足 header 高度 -->
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <!-- 返回按鈕 -->
+                        <a href="#" onclick="showPage('services'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">
+                            &larr; 返回 產品服務
+                        </a>
+                    </div>
+
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h2 class="text-base font-semibold leading-7 text-indigo-600">服務 2: 關鍵功能模組</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                            我們精通整合的關鍵技術
+                        </p>
+                        <p class="mt-6 text-lg leading-8 text-gray-600">
+                            為了打造您的非標專用機，我們熟悉整合各種關鍵技術模組，解決您從無到有的製程難題。
+                        </p>
+                    </div>
+                    
+                    <!-- 
+                      **整合點 (Service.Custom.Grid)**
+                      **來自 `功能指引.csv` 的8大功能**
+
+                      **[重大修改 4]**
+                      **將這 8 個方塊全部改為「可點擊的連結 (<a> 標籤)」**
+                      **點擊後會連到全新的「功能模組詳情頁」**
+                    -->
+                    <div class="mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        
+                        <!-- 功能 1: 塗膠/點膠 -->
+                        <a href="#" onclick="showPage('service-custom-dispensing'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=塗膠模組實績" alt="塗膠功能實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">塗膠／點膠</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 精確控制膠水等流體，施加於工件指定路徑。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> PUR熱熔膠塗布系統、電子零件封膠。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+                        
+                        <!-- 功能 2: 定位/夾持 -->
+                        <a href="#" onclick="showPage('service-custom-positioning'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=定位模組實績" alt="定位夾持實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">定位／夾持</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 在加工或組裝前，精準固定工件的六個自由度。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 門片變形矯正治具、高精度氣動夾爪。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 3: 監測/檢驗 -->
+                        <a href="#" onclick="showPage('service-custom-inspection'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=視覺監測模組" alt="監測檢驗實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">監測／檢驗</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 透過視覺或感測器，進行定位、品質檢測或數據採集。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 視覺定位、鎖付扭力/位移回饋、成品尺寸量測。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 4: 鑽孔/切削 -->
+                        <a href="#" onclick="showPage('service-custom-machining'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=切削模組實績" alt="鑽孔切削實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">鑽孔/切削加工</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 以鑽孔、攻牙、銑削等方式，對工件進行材料移除與成型。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> CNC窗框加工機、鋼管端面倒角與鑽孔。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 5: 組裝/鎖付 -->
+                        <a href="#" onclick="showPage('service-custom-assembly'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=組裝模組實績" alt="組裝鎖付實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">組裝／鎖付</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 執行螺絲鎖付、元件壓合、物件卡合等組裝任務。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 自動鎖螺絲機、伺服壓床、門把安裝模組。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 6: 運輸/移載 -->
+                        <a href="#" onclick="showPage('service-custom-handling'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=移載模組實績" alt="運輸移載實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">運輸／移載</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 讓工件在站點之間移動。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 皮帶輸送線、伺服第七軸、天車式搬運。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 7: 切割 -->
+                        <a href="#" onclick="showPage('service-custom-cutting'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=切割模組實績" alt="切割實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">切割</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 依據角度、品質、長度三大要素，提供精準到位的切割方案。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 型材角度鋸切、管材無屑切割、金屬棒材伺服定尺。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+
+                        <!-- 功能 8: 翻轉/旋轉 -->
+                        <a href="#" onclick="showPage('service-custom-rotate'); return false;" class="block bg-white rounded-lg shadow-lg overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+                            <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=翻轉模組實績" alt="翻轉旋轉實機照片" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-semibold text-gray-900 text-center">翻轉／旋轉</h3>
+                                <p class="mt-3 text-sm text-gray-600"><b>功能:</b> 改變工件姿態，以配合下一道工序。</p>
+                                <p class="mt-1 text-sm text-gray-500"><b>案例:</b> 門片90度翻轉、工件迴轉定位平台。</p>
+                                <span class="mt-4 block text-center text-indigo-600 font-semibold">查看模組詳情 &rarr;</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- 
+          *************************************************
+          **[新] 頁面 2.1.1: 塗膠／點膠 (Dispensing) 詳情頁**
+          *************************************************
+        -->
+        <div id="service-custom-dispensing" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40"> <!-- pt-40 補足 header 高度 -->
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <!-- 返回按鈕 -->
+                        <a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">
+                            &larr; 返回 關鍵功能模組
+                        </a>
+                    </div>
+
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <!-- 左側：標題與描述 -->
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                塗膠／點膠 (Dispensing)
+                            </p>
+                            <p class="mt-6 text-lg leading-8 text-gray-600">
+                                <b>功能:</b> 精確控制膠水等流體，施加於工件指定路徑。
+                            </p>
+                            <p class="mt-4 text-gray-600">
+                                我們專精於將塗膠系統與多軸伺服運動平台整合，無論是PUR熱熔膠、環氧樹脂或矽利康，我們都能為您設計精確的控溫、控壓、控速模組，確保膠條的寬度與厚度一致。
+                            </p>
+                            <p class="mt-4 text-gray-600">
+                                <b>相關案例:</b> PUR熱熔膠塗布系統、電子零件封膠、門板雙矽利康塗膠。
+                            </p>
+                        </div>
+                        
+                        <!-- 右側：模組實績展示 (照片/影片) -->
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <!-- 這是您可以放置「模組照片」的地方 -->
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=塗膠噴頭模組(1)" alt="塗膠模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=膠水控溫系統(2)" alt="塗膠模組 2" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=PUR膠機整合(3)" alt="塗膠模組 3" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=塗膠路徑控制(4)" alt="塗膠模組 4" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 
+          *************************************************
+          **[新] 頁面 2.1.2: 定位／夾持 (Positioning) 詳情頁 (架構範例)**
+          *************************************************
+        -->
+        <div id="service-custom-positioning" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">
+                            &larr; 返回 關鍵功能模組
+                        </a>
+                    </div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                定位／夾持 (Positioning)
+                            </p>
+                            <p class="mt-6 text-lg leading-8 text-gray-600">
+                                <b>功能:</b> 在加工或組裝前，精準固定工件的六個自由度。
+                            </p>
+                            <p class="mt-4 text-gray-600">
+                                我們專門設計克服工件公差與變形的夾治具。例如在門板產線中，我們設計了多點伺服定位機構，能主動「矯正」門片的翹曲，確保後續加工的精度。
+                            </p>
+                            <p class="mt-4 text-gray-600">
+                                <b>相關案例:</b> 門片變形矯正治具、高精度氣動夾爪、異型工件定位模組。
+                            </p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=異形夾爪模組(1)" alt="定位模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=門片矯正機構(2)" alt="定位模組 2" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.3: 監測／檢驗 (Inspection) 詳情頁 (架構範例) -->
+        <div id="service-custom-inspection" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">監測／檢驗</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 透過視覺或感測器，進行定位、品質檢測或數據採集。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> 視覺定位、鎖付扭力/位移回饋、成品尺寸量測。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=視覺辨識模組(1)" alt="監測模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.4: 鑽孔/切削 (Machining) 詳情頁 (架構範例) -->
+        <div id="service-custom-machining" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">鑽孔/切削加工</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 以鑽孔、攻牙、銑削等方式，對工件進行材料移除與成型。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> CNC窗框加工機、鋼管端面倒角與鑽孔。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=MQL主軸模組(1)" alt="切削模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.5: 組裝／鎖付 (Assembly) 詳情頁 (架構範例) -->
+        <div id="service-custom-assembly" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">組裝／鎖付</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 執行螺絲鎖付、元件壓合、物件卡合等組裝任務。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> 自動鎖螺絲機、伺服壓床、門把安裝模組。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=伺服壓床模組(1)" alt="組裝模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.6: 運輸／移載 (Handling) 詳情頁 (架構範例) -->
+        <div id="service-custom-handling" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">運輸／移載</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 讓工件在站點之間移動。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> 皮帶輸送線、伺服第七軸、天車式搬運。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=12米圓管搬運模組(1)" alt="移載模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.7: 切割 (Cutting) 詳情頁 (架構範例) -->
+        <div id="service-custom-cutting" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">切割</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 依據角度、品質、長度三大要素，提供精準到位的切割方案。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> 型材角度鋸切、管材無屑切割、金屬棒材伺服定尺。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=塑鋼雙角裁剪模組(1)" alt="切割模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- [新] 頁面 2.1.8: 翻轉／旋轉 (Rotate) 詳情頁 (架構範例) -->
+        <div id="service-custom-rotate" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12"><a href="#" onclick="showPage('service-custom'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">&larr; 返回 關鍵功能模組</a></div>
+                    <div class="lg:grid lg:grid-cols-3 lg:gap-12">
+                        <div class="lg:col-span-1">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-600">關鍵功能</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">翻轉／旋轉</p>
+                            <p class="mt-6 text-lg text-gray-600"><b>功能:</b> 改變工件姿態，以配合下一道工序。</p>
+                            <p class="mt-4 text-gray-600"><b>相關案例:</b> 門片90度翻轉、工件迴轉定位平台。</p>
+                        </div>
+                        <div class="lg:col-span-2 mt-12 lg:mt-0">
+                            <h3 class="text-2xl font-semibold text-gray-900 mb-6">模組實績展示</h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <img src="https://placehold.co/400x300/6366F1/FFFFFF?text=門片翻轉模組(1)" alt="翻轉模組 1" class="rounded-lg shadow-md w-full object-cover aspect-video">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 
+          *************************************************
+          **[結束] 新增功能模組詳情頁**
+          *************************************************
+        -->
+        <div id="service-sbir" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40"> <!-- pt-40 補足 header 高度 -->
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="mb-12">
+                        <!-- 返回按鈕 -->
+                        <a href="#" onclick="showPage('services'); return false;" class="text-indigo-600 font-semibold hover:text-indigo-500">
+                            &larr; 返回 產品服務
+                        </a>
+                    </div>
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h2 class="text-base font-semibold leading-7 text-indigo-600">服務 3: 研發實績 (SBIR)</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                            創新研發，將技術落地
+                        </p>
+                        <p class="mt-6 text-lg leading-8 text-gray-600">
+                            我們持續投入研發，針對產業痛點提出創新解方，並榮獲多項屏東縣政府「地方產業創新研發推動計畫（地方型 SBIR）」肯定。
+                        </p>
+                    </div>
+
+                    <!-- SBIR 113 -->
+                    <div class="mt-20 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div class="mt-12 lg:mt-0 lg:row-start-1">
+                             <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/166534/FFFFFF?text=請置入SBIR+113實機照" 
+                                 alt="全自動鑰匙鎖珠排序加工機">
+                        </div>
+                        <div class="row-start-2 lg:row-auto">
+                            <h2 class="text-base font-semibold leading-7 text-green-600">113年 SBIR 計畫</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                全自動鑰匙鎖珠排序加工機
+                            </p>
+                            <p class="mt-6 text-lg leading-8 text-gray-600">
+                                <!-- 來自 `sbir113.csv` -->
+                                針對傳統鑰匙加工業長期以來仰賴人工、效率低落且易出錯的痛點，提出革命性的智慧自動化解決方案。此設備不僅是台灣業界首創，更將生產效率提升至全新境界。
+                            </p>
+                             <ul class="mt-8 space-y-4 text-lg text-gray-600">
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>三軸同動加工：</b> 顛覆傳統單次加工模式，本設備創新地採用三組加工主軸同步運行，一次可完成三支鑰匙的加工，使基礎產能直接提升三倍。</span>
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>智慧配方結合伺服控制：</b> 利用人機介面 (HMI) 與可程式控制器 (PLC) 整合，可以直接導入預設的加工參數配方表。系統會自動命令伺服馬達，精準定位加工位置與深度，實現「零失誤」的連續自動化生產。</span>
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>自動對刀儀校正：</b> 導入自動對刀儀，自動量測並補正刀具因鎖固或磨耗產生的微小誤差，消除了人工校刀的耗時與不確定性。</span>
+                                </li>
+                            </ul>
+                            <!-- 
+                              **[重大修改 3]**
+                              **新增「觀看影片」按鈕**
+                            -->
+                            <div class="mt-6">
+                                <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                    觀看SBIR-113設備運作 (可選)
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SBIR 112 -->
+                    <div class="mt-24 pt-16 border-t border-gray-300 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div>
+                            <h2 class="text-base font-semibold leading-7 text-green-600">112年 SBIR 計畫</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                                全自動智慧化塑鋼雙角裁剪機
+                            </p>
+                            <p class="mt-6 text-lg leading-8 text-gray-600">
+                                <!-- 來自 `sbir112.csv` -->
+                                憑藉創新的自動化設計，顯著提升了裁切精度與生產效率，並有效減少材料損耗，為PVC窗框製造商提供了卓越的解決方案。
+                            </p>
+                             <ul class="mt-8 space-y-4 text-lg text-gray-600">
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>伺服驅動精密定位：</b> 摒棄傳統人工捲尺量測，採用伺服馬達搭配低背隙的斜齒排進行驅動，實現了前所未有的定位精度。</span>
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>全自動化尺寸變更：</b> 操作者僅需在介面下達指令，無需任何手動工具介入，大幅簡化了操作流程。</span>
+                                </li>
+                                <li class="flex gap-x-3">
+                                    <svg class="mt-1 h-5 w-5 flex-none text-green-600" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" /></svg>
+                                    <span><b>減少材料損耗：</b> 最短切割距離從900mm縮短至180mm，大幅提升材料利用率。</span>
+                                </li>
+                            </ul>
+                            <!-- 
+                              **[重大修改 3]**
+                              **新增「觀看影片」按鈕**
+                            -->
+                            <div class="mt-6">
+                                <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                                    <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                    觀看SBIR-112設備運作 (可選)
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mt-12 lg:mt-0">
+                            <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/166534/FFFFFF?text=請置入SBIR+112實機照" 
+                                 alt="全自動智慧化塑鋼雙角裁剪機">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁面 3: 開發流程 (Process) -->
+        <div id="process" class="page-content hidden">
+            <!-- 
+              **整合點 (Process)**
+              **使用 `產品服務.csv` 的 "專屬設備開發流程"**
+            -->
+            <section class="py-24 sm:py-32 bg-gray-900 text-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h2 class="text-base font-semibold leading-7 text-indigo-400">我們的開發流程 (樹幹)</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                            專屬設備開發流程
+                        </p>
+                        <p class="mt-6 text-lg leading-8 text-gray-300">
+                            從需求到交機，我們一步到位為您打造最適化的解決方案。
+                        </p>
+                    </div>
+                    <!-- 流程步驟 (來自 `產品服務.csv`) -->
+                    <div class="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
+                        <!-- 步驟 1 -->
+                        <div class="flex flex-col items-center text-center md:items-start md:text-left">
+                            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500 text-white font-bold text-2xl">01</div>
+                            <h3 class="mt-5 text-xl font-semibold">需求訪談與應用評估</h3>
+                            <p class="mt-2 text-base text-gray-300">深入了解您的加工流程、尺寸需求與人力瓶頸，提供最適化的切入建議，作為後續自動化方案的依據。</p>
+                        </div>
+                        <!-- 步驟 2 -->
+                        <div class="flex flex-col items-center text-center md:items-start md:text-left">
+                            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500 text-white font-bold text-2xl">02</div>
+                            <h3 class="mt-5 text-xl font-semibold">初步構想與提案估價</h3>
+                            <p class="mt-2 text-base text-gray-300">掌握用途與預算後，快速提供概念構想、功能範圍、初步報價與預估交期，協助您判斷是否開案合作。</p>
+                        </div>
+                        <!-- 步驟 3 -->
+                        <div class="flex flex-col items-center text-center md:items-start md:text-left">
+                            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500 text-white font-bold text-2xl">03</div>
+                            <h3 class="mt-5 text-xl font-semibold">正式報價與合約確認</h3>
+                            <p class="mt-2 text-base text-gray-300">方向確立後，提交完整報價與功能說明，確認規格與交期後簽訂設計與製造合約。</p>
+                        </div>
+                        <!-- 步驟 4 -->
+                        <div class="flex flex-col items-center text-center md:items-start md:text-left">
+                            <div class="flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500 text-white font-bold text-2xl">04</div>
+                            <h3 class="mt-5 text-xl font-semibold">設計建模與製造啟動</h3>
+                            <p class="mt-2 text-base text-gray-300">（...後續步驟）由總工程師親自監管，現場調適。我們交付的不只是機器，更是穩定的產能。</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁面 4: 產業解決方案 (Case Studies) -->
+        <div id="cases" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    <!-- 
+                      **整合點 (Cases)**
+                      **使用 `產業解決方案.csv` 和 `sbir*.csv` 的內容**
+                    -->
+                    <div class="text-center max-w-2xl mx-auto">
+                        <h2 class="text-base font-semibold leading-7 text-indigo-600">產業解決方案 (開枝散葉)</h2>
+                        <p class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                            將專業方法論，實踐於多元產業
+                        </p>
+                        <p class="mt-6 text-lg leading-8 text-gray-600">
+                            我們的核心整合能力，已在以下領域幫助客戶達成目標。
+                        </p>
+                    </div>
+                    
+                    <!-- 案例卡片 -->
+                    <div class="mt-20 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                        
+                        <!-- 
+                          **整合點 (Cases.1)**
+                          **來自 `產業解決方案.csv` 的 "門窗製造整合系統"**
+                          **來自 `sbir112.csv` 的 "塑鋼雙角裁剪機"**
+                        -->
+                        <div class="flex flex-col md:flex-row bg-gray-50 rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                            <div class="md:w-2/5 flex-shrink-0">
+                                <img class="h-64 w-full object-cover md:h-full" 
+                                     src="https://placehold.co/600x400/1E40AF/FFFFFF?text=請置入門窗產線實機照" 
+                                     alt="門窗組裝產線 (請替換為您的設備實機照)">
+                            </div>
+                            <div class="flex flex-col justify-between p-6 md:p-8 md:w-3/5">
+                                <div>
+                                    <p class="text-base font-semibold text-indigo-600">塑膠門窗產業 (主打)</p>
+                                    <h3 class="mt-2 text-2xl font-bold text-gray-900">
+                                        門窗製造整合系統
+                                    </h3>
+                                    <p class="mt-4 text-base text-gray-600">
+                                        <b>[挑戰]：</b>工件尺寸巨大、製程繁瑣（塗膠、壓合、門鎖安裝），且門片易因溫濕度產生翹曲變形，導致定位困難 (您的2000萬專案經驗)。
+                                    </p>
+                                    <p class="mt-3 text-base text-gray-600">
+                                        <b>[方案]：</b>提供從「全自動智慧化塑鋼雙角裁剪機」(SBIR 112年成果) 到「CNC窗框加工」、「門窗壓合」及「門鎖自動化」的整線規劃。
+                                    </p>
+                                    <!-- 
+                                      **[重大修改 2]**
+                                      **新增「觀看影片」按鈕**
+                                    -->
+                                    <div class="mt-4">
+                                        <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                            觀看門窗產線運作 (可選)
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 
+                          **整合點 (Cases.2)**
+                          **來自 `產業解決方案.csv` 的 "鎖具零件自動化產線進料系統"**
+                          **來自 `sbir113.csv` 的 "全自動鑰匙鎖珠排序加工機"**
+                        -->
+                        <div class="flex flex-col md:flex-row bg-gray-50 rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                            <div class="md:w-2/5 flex-shrink-0">
+                                <img class="h-64 w-full object-cover md:h-full" 
+                                     src="https://placehold.co/600x400/166534/FFFFFF?text=請置入鑰匙機實機照" 
+                                     alt="SBIR計畫與鑰匙機 (請替換為您的設備實機照)">
+                            </div>
+                            <div class="flex flex-col justify-between p-6 md:p-8 md:w-3/5">
+                                <div>
+                                    <p class="text-base font-semibold text-green-600">鑰匙五金產業 (SBIR 亮點)</p>
+                                    <h3 class="mt-2 text-2xl font-bold text-gray-900">
+                                        鎖具零件自動化產線
+                                    </h3>
+                                    <p class="mt-4 text-base text-gray-600">
+                                        <b>[挑戰]：</b>傳統鑰匙加工業長期仰賴人工、效率低落且易出錯，上千種鑰匙規格難以管理。
+                                    </p>
+                                    <p class="mt-3 text-base text-gray-600">
+                                        <b>[方案]：</b>研發「全自動鑰匙鎖珠排序加工機」(SBIR 113年成果)，採用三軸同動、智慧配方伺服控制、自動對刀儀，實現「零失誤」連續生產。
+                                    </p>
+                                    <!-- 
+                                      **[重大修改 2]**
+                                      **新增「觀看影片」按鈕**
+                                    -->
+                                    <div class="mt-4">
+                                        <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-green-600 hover:text-green-500">
+                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                            觀看鑰匙機運作 (可選)
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 
+                          **整合點 (Cases.3)**
+                          **來自 `產業解決方案.csv` 的 "金屬試料表面製備系統" (MQL)**
+                        -->
+                        <div class="flex flex-col md:flex-row bg-gray-50 rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                            <div class="md:w-2/5 flex-shrink-0">
+                                <img class="h-64 w-full object-cover md:h-full" 
+                                     src="https://placehold.co/600x400/71717A/FFFFFF?text=請置入MQL實機照" 
+                                     alt="金屬試料表面製備系統 (請替換為您的設備實機照)">
+                            </div>
+                            <div class="flex flex-col justify-between p-6 md:p-8 md:w-3/5">
+                                <div>
+                                    <p class="text-base font-semibold text-gray-600">金屬加工產業 (綠色製程)</p>
+                                    <h3 class="mt-2 text-2xl font-bold text-gray-900">
+                                        金屬試料表面製備系統 (MQL)
+                                    </h3>
+                                    <p class="mt-4 text-base text-gray-600">
+                                        <b>[挑戰]：</b>傳統濕式切削液造成高污染、高成本，且加工精度依賴老師傅經驗，難以監控。
+                                    </p>
+                                    <p class="mt-3 text-base text-gray-600">
+                                        <b>[方案]：</b>導入MQL微量薄膜潤滑系統，結合智慧感測與PLC模糊控制。不僅大幅降低污染，更幫助客戶在符合ESG趨勢下，提升加工良率。
+                                    </p>
+                                    <!-- 
+                                      **[重大修改 2]**
+                                      **新增「觀看影片」按鈕**
+                                    -->
+                                    <div class="mt-4">
+                                        <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                            觀看MQL切削運作 (可選)
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 
+                          **整合點 (Cases.4)**
+                          **來自 `產業解決方案.csv` 的 "塑膠管線上處理系統"**
+                        -->
+                        <div class="flex flex-col md:flex-row bg-gray-50 rounded-2xl shadow-lg overflow-hidden transition-all hover:shadow-2xl">
+                            <div class="md:w-2/5 flex-shrink-0">
+                                <img class="h-64 w-full object-cover md:h-full" 
+                                     src="https://placehold.co/600x400/F97316/FFFFFF?text=請置入塑膠管產線實機照" 
+                                     alt="塑膠管線上處理系統 (請替換為您的設備實機照)">
+                            </div>
+                            <div class="flex flex-col justify-between p-6 md:p-8 md:w-3/5">
+                                <div>
+                                    <p class="text-base font-semibold text-orange-600">塑膠押出產業</p>
+                                    <h3 class="mt-2 text-2xl font-bold text-gray-900">
+                                        塑膠管線上處理系統
+                                    </h3>
+                                    <p class="mt-4 text-base text-gray-600">
+                                        <b>[挑戰]：</b>押出成形機的後段自動化連線需求，包含定尺裁切、倒角、與堆疊。
+                                    </p>
+                                    <p class="mt-3 text-base text-gray-600">
+                                        <b>[方案]：</b>憑藉深厚的押出機經驗，我們提供從「管材無屑切割倒角」到「自動拔管塞機」、「12米圓管搬運」的完整後段自動化連線。
+                                    </p>
+                                    <!-- 
+                                      **[重大修改 2]**
+                                      **新增「觀看影片」按鈕**
+                                    -->
+                                    <div class="mt-4">
+                                        <a href="#" class="inline-flex items-center gap-x-2 text-sm font-semibold text-indigo-600 hover:text-indigo-500">
+                                            <svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 10a8 8 0 1116 0 8 8 0 01-16 0zm6.39-2.908a.75.75 0 01.766.027l3.5 2.25a.75.75 0 010 1.262l-3.5 2.25A.75.75 0 018 12.25v-4.5a.75.75 0 01.39-.658z" clip-rule="evenodd" /></svg>
+                                            觀看塑膠管產線運作 (可選)
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁面 5: 關於我們 (About Us) -->
+        <div id="about" class="page-content hidden">
+            <!-- 
+              **整合點 (About)**
+              **使用 `Main Page.csv` 的 "About" 和 "經營理念"**
+            -->
+            <section class="py-24 sm:py-32 bg-gray-800 text-white pt-40">
+                <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                    
+                    <!-- 區塊 1: 我們的故事 (來自 `Main Page.csv`) -->
+                    <div class="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div>
+                            <h2 class="text-base font-semibold leading-7 text-indigo-400">關於我們 (1/3) - 我們的故事</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                                深耕南部製造業的技術基地
+                            </p>
+                            <p class="mt-6 text-xl leading-8 text-gray-300">
+                                <!-- 來自 `Main Page.csv` -->
+                                本公司成立於2002年，座落於屏東工業區，截至目前為止已累積二十年以上的實務經驗，專業生產HDPE管、異型產品、塑鋼門窗加工生產線及其他專業加工機械。
+                            </p>
+                            <p class="mt-4 text-lg text-gray-400">
+                                <!-- 來自 `Main Page.csv` -->
+                                成立迄今，本公司一貫堅持「創新研發」、「精益求精」、「品質卓越」、「顧客滿意」之經營理念，可針對不同客戶實際需求設計製造，品質優良深受國內外客戶信賴肯定。
+                            </p>
+                        </div>
+                        <div class="mt-12 lg:mt-0">
+                            <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/374151/FFFFFF?text=YTS+Factory" 
+                                 alt="永鈦鑫工廠">
+                        </div>
+                    </div>
+
+                    <!-- 區塊 2: 我們的專家團隊 (您的雙碩士背景) -->
+                    <div class="mt-24 pt-16 border-t border-gray-700 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div class="lg:col-start-2">
+                            <h2 class="text-base font-semibold leading-7 text-indigo-400">關於我們 (2/3) - 我們的專家團隊</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                                罕見的跨領域技術背景
+                            </p>
+                            <p class="mt-6 text-xl leading-8 text-gray-300">
+                                我們的核心優勢，來自於創辦人罕見的「機械工程」與「資訊工程」雙重背景。
+                            </p>
+                            <p class="mt-4 text-lg text-gray-400">
+                                這使我們能從更高維度審視您的問題——不僅懂機構的剛性與精度，更懂控制與數據的邏輯。我們能流暢地在機械設計與PLC、伺服控制之間切換，確保軟硬體完美整合，而非拼湊。
+                            </p>
+                        </div>
+                        <div class="mt-12 lg:mt-0 lg:col-start-1 lg:row-start-1">
+                             <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/374151/FFFFFF?text=PLC+%26+Machinery" 
+                                 alt="機械與資訊工程整合">
+                        </div>
+                    </div>
+
+                    <!-- 區塊 3: 現場導向設計 (來自 `Main Page.csv`) -->
+                    <div class="mt-24 pt-16 border-t border-gray-700 lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
+                        <div>
+                            <h2 class="text-base font-semibold leading-7 text-indigo-400">關於我們 (3/3) - 我們的理念</h2>
+                            <p class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">
+                                現場導向設計 (Field-Oriented)
+                            </p>
+                            <p class="mt-6 text-xl leading-8 text-gray-300">
+                                <!-- 來自 `Main Page.csv` -->
+                                從需求端出發解決產線問題，所開發的每一套設備，皆源自第一線的實際痛點。
+                            </p>
+                            <p class="mt-4 text-lg text-gray-400">
+                                <!-- 來自 `Main Page.csv` -->
+                                不論是零件上下料、製程中轉、或多機同步控制，我們始終以「操作簡化」、「維護便利」、「模組整合」為核心設計原則，自結構設計至電控整合，一站式完成，精準對應複雜產線的多樣需求。
+                            </p>
+                        </div>
+                        <div class="mt-12 lg:mt-0">
+                            <img class="rounded-2xl shadow-xl w-full" 
+                                 src="https://placehold.co/600x450/374151/FFFFFF?text=Extrusion+Machine+Heritage" 
+                                 alt="押出成形機傳承">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 頁面 6: 聯絡我們 (Contact CTA) -->
+        <div id="contact" class="page-content hidden">
+            <section class="py-24 sm:py-32 bg-white pt-40">
+                <div class="container mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center">
+                    <h2 class="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+                        遇到生產瓶頸或自動化難題？
+                    </h2>
+                    <p class="mt-6 text-lg leading-8 text-gray-600">
+                        無論您是有一個初步的想法，還是面臨棘手的製程問題，都歡迎與我們聯絡。<br>
+                        立即預約一次**免費的「初步產線診斷」**，看看永鈦鑫能如何協助您。
+                    </p>
+                    <div class="mt-10">
+                        <a href="mailto:yungtaishin@gmail.com" class="rounded-lg bg-indigo-600 px-6 py-3.5 text-lg font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 transition duration-200">
+                            預約免費產線診斷
+                        </a>
+                        <p class="mt-6 text-base text-gray-600">或來電：<span class="font-semibold text-gray-900">08-7518581</span></p>
+                    </div>
+                    
+                    <form action="#" method="POST" class="mt-16 max-w-xl mx-auto">
+                        <div class="grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-8">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold leading-6 text-gray-900 text-left">姓名</label>
+                                <div class="mt-2.5">
+                                    <input type="text" name="name" id="name" autocomplete="name" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-semibold leading-6 text-gray-900 text-left">電子信箱</label>
+                                <div class="mt-2.5">
+                                    <input type="email" name="email" id="email" autocomplete="email" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6">
+                                </div>
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label for="message" class="block text-sm font-semibold leading-6 text-gray-900 text-left">您的需求或問題 (訊息)</label>
+                                <div class="mt-2.5">
+                                    <textarea name="message" id="message" rows="4" class="block w-full rounded-md border-0 px-3.5 py-2 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-indigo-600 sm:text-sm sm:leading-6"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-10">
+                            <button type="submit" class="block w-full rounded-md bg-indigo-600 px-3.5 py-2.5 text-center text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">送出諮詢</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 頁尾 (Footer) -->
+    <footer class="bg-gray-900 text-gray-400">
+        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+            <div class="md:flex md:justify-between">
+                <div class="mb-6 md:mb-0">
+                    <a href="#" onclick="showPage('home'); return false;" class="text-2xl font-bold text-white">永鈦鑫 企業有限公司</a>
+                    <p class="mt-2 text-base">客製化產線整合顧問</p>
+                </div>
+                <div class="grid grid-cols-2 gap-8 sm:gap-6 sm:grid-cols-3">
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-gray-200 uppercase">產品服務</h2>
+                        <ul class="space-y-4">
+                            <!-- **BUG FIX** 修正頁尾連結邏輯 -->
+                            <li><a href="#" onclick="showPage('cases'); return false;" class="hover:text-white">產業解決方案</a></li>
+                            <li><a href="#" onclick="showPage('service-custom'); return false;" class="hover:text-white">關鍵功能模組</a></li>
+                            <li><a href="#" onclick="showPage('service-sbir'); return false;" class="hover:text-white">SBIR研發實績</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-gray-200 uppercase">關於我們</h2>
+                        <ul class="space-y-4">
+                            <li><a href="#" onclick="showPage('process'); return false;" class="hover:text-white">開發流程</a></li>
+                            <li><a href="#" onclick="showPage('about'); return false;" class="hover:text-white">公司理念</a></li>
+                        </ul>
+                    </div>
+                    <!-- 您的聯絡資訊 (來自 image_6af3e9.png) -->
+                    <div>
+                        <h2 class="mb-6 text-sm font-semibold text-gray-200 uppercase">聯絡資訊</h2>
+                        <ul class="space-y-4">
+                            <li><span class="font-medium">電話:</span> 08-7518581</li>
+                            <li><span class="font-medium">信箱:</span> yungtaishin@gmail.com</li>
+                            <li><span class="font-medium">地址:</span> 900屏東縣屏東市工業六路東段14號</li>
+                            <li><span class="font-medium">時間:</span> 週一至週五 8:00-17:00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-6 border-gray-700 sm:mx-auto lg:my-8" />
+            <div class="text-center">
+                <span class="text-sm">
+                    © 2025 <a href="#" onclick="showPage('home'); return false;" class="hover:text-white">永鈦鑫 企業有限公司</a>. All Rights Reserved.
+                </span>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 
+      **BUG FIX (JavaScript)**
+      **簡化了 `showPage` 函式，使其更穩定**
+
+      **[重大修改 5]**
+      **更新 `parentNavMap` 以支援 8 個新的「孫頁面」**
+    -->
+    <script>
+        // 定義 "子層頁面" 對應的 "父層導覽"
+        // 這樣在瀏覽子頁面時，頂端的主導覽列才能保持高亮
+        const parentNavMap = {
+            'service-custom': 'services', // 子頁面: 關鍵功能模組
+            'service-sbir': 'services',   // 子頁面: SBIR研發實績
+
+            // [新] 孫頁面 -> 指向父層 'services'
+            'service-custom-dispensing': 'services',
+            'service-custom-positioning': 'services',
+            'service-custom-inspection': 'services',
+            'service-custom-machining': 'services',
+            'service-custom-assembly': 'services',
+            'service-custom-handling': 'services',
+            'service-custom-cutting': 'services',
+            'service-custom-rotate': 'services'
+            
+            // 'cases' (產業解決方案) 是主導覽，不是子頁面
+            // 'process' (開發流程) 是主導覽，不是子頁P
+        };
+
+        function showPage(pageId) {
+            // 1. 隱藏所有 'page-content' 區塊
+            const pages = document.querySelectorAll('.page-content');
+            pages.forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // 2. 顯示指定的 'page-content' 區塊
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.remove('hidden');
+            }
+            
+            // 3. 更新導覽列的 'active' 狀態
+            const navLinks = document.querySelectorAll('#main-nav .nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // 檢查是否為子頁面，如果是，則找出父層頁面的 ID
+            let parentPageId = parentNavMap[pageId] || pageId;
+            
+            // 找到對應的導覽列連結並高亮
+            const activeNavLink = document.querySelector(`#main-nav a[onclick*="'${parentPageId}'"]`);
+            if (activeNavLink) {
+                activeNavLink.classList.add('active');
+            }
+            
+            // 4. 點擊後滾動到頁面頂部
+            window.scrollTo(0, 0);
+        }
+
+        // 預設顯示首頁
+        document.addEventListener('DOMContentLoaded', () => {
+            showPage('home');
+        });
+    </script>
+
+</body>
+</html>
+
+
+
